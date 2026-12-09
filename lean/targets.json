@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095634-BB2A-HouZhaoSumFreeCodeMinimumWeight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K=\\mathbb F_q$ be a finite field, $n\\ge 2$, and $1\\le s\\le n-1$. A map $h\\colon K^n\\to K^n$ is $s$th-order sum-free if $\\sum_{x\\in A}h(x)\\ne 0$ for every $s$-dimensional affine $K$-subspace $A$ of $K^n$.\n\nFor such a map $h$, let $C_s(h)$ be the $K$-linear code with the parity-check matrix in (4.7). Its columns run over all $x\\in K^n$. Its rows are the evaluation vectors of a generating set of the Reed–Muller code $R_q(s(q-1)-1,n)$ and the evaluation vectors of all $n$ coordinate functions of $h$. Here $R_q(r,n)$ is the space of evaluations of reduced polynomials of total degree at most $r$, with each variable's exponent less than $q$.\n\nLet $d(C)$ be the minimum Hamming weight among the nonzero words of a code $C$, where the Hamming weight is the number of nonzero coordinates. For every such $K,n,s$ and every two $s$th-order sum-free maps $f,g\\colon K^n\\to K^n$, is $d(C_s(f))=d(C_s(g))$?",
+          "title": "Minimum-weight independence of Hou–Zhao sum-free codes",
+          "value": "The binary APN case fixes the minimum weight. This question asks whether the higher-order and q-ary characterization likewise determines the exact distance from the field and order parameters alone."
+        },
+        "zh": {
+          "statement": "设 $K=\\mathbb F_q$ 是有限域，$n\\ge 2$，$1\\le s\\le n-1$。如果对 $K^n$ 的每个 $s$ 维仿射 $K$ 子空间 $A$ 都有 $\\sum_{x\\in A}h(x)\\ne 0$，则称映射 $h\\colon K^n\\to K^n$ 为 $s$ 阶和自由。\n\n对这样的映射 $h$，令 $C_s(h)$ 为式 (4.7) 的校验矩阵所定义的 $K$ 上的线性码。矩阵的列由 $K^n$ 的所有点 $x$ 编号，行由 Reed–Muller 码 $R_q(s(q-1)-1,n)$ 的一组生成元的求值向量以及 $h$ 的全部 $n$ 个坐标函数的求值向量组成。这里 $R_q(r,n)$ 由总次数不超过 $r$ 且各变量指数都小于 $q$ 的约化多项式的求值向量组成。\n\n令 $d(C)$ 为线性码 $C$ 的非零码字的最小汉明重量，汉明重量即非零坐标的个数。对每组上述参数 $K,n,s$ 和任意两个 $s$ 阶和自由映射 $f,g\\colon K^n\\to K^n$，是否总有 $d(C_s(f))=d(C_s(g))$？",
+          "title": "Hou–Zhao 和自由码的最小重量独立性",
+          "value": "在二元 APN 情形，编码的最小重量是固定的。本题考察推广到任意有限域和阶数后，能否仍由有限域、空间维数与阶数确定编码的确切最小距离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiang-dong Hou",
+          "Shujun Zhao"
+        ],
+        "locator": "Hou–Zhao, arXiv:2609.31489v1, §4.2, printed p. 14, the paragraph beginning “There are some open questions” immediately after Theorem 4.6. Minimum-weight independence in the first question.",
+        "path": "README.md",
+        "prior_credit": "Hou and Zhao pose the question and give the binary and q-ary bounds in Theorems 4.5 and 4.6. The distance-five case for the ternary squaring map is a specialization of Theorem 7 of Carlet, Ding and Yuan (2005). TrureTuring contributors refute the independence assertion using two first-order sum-free maps over the ternary field whose codes have attained minima 5 and 4. The fixed Lean declaration is D5.S3.Arith.SumFreeCodeMinimumWeightRefutation.result.",
+        "revision": "0413ee9eb53dfcae03a5e4ae82bf884a0eb09b95",
+        "sha256": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a"
+      },
+      "state": "preparing",
+      "target_digest": "9609cbd88ead333e8cad9decc7b9a47f8f4a0bf5abea7f5fb5e8c23e69128ea4"
+    }
+  }
 }
