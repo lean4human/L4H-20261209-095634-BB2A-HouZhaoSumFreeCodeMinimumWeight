@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds admit n = 2 and s = 1 and include s = n − 1. They exclude zero-dimensional and full-dimensional affine planes.",
+      "clause": "common-parameters",
+      "conclusion": "Each admissible parameter triple has its own distance equality obligation for every admissible pair of functions.",
+      "definitions": "Field and Fintype describe a finite field and q is its cardinality. DecidableEq supplies the finite equality tests.",
+      "dependencies": "Every finite field has a representative in Type and the definitions are invariant under transport by a field isomorphism.",
+      "hypotheses": "The bound 1 ≤ s ≤ n − 1 occurs in both theorems cited by the question and implies n ≥ 2.",
+      "nonvacuity": "The parameter domain is inhabited by the ternary plane with s = 1. The two upstream quadratic maps both satisfy the affine-line hypothesis.",
+      "quantifiers": "The field K and integers n and s are universally chosen once and are shared by both functions in the subsequent binders.",
+      "scope_and_credit": "Hou and Zhao refer to both Theorems 4.5 and 4.6, so the question covers q = 2 and q > 2. The ternary witnesses are instances of this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 1, every nonzero direction and every translate are covered. At s = n − 1, the affine hyperplanes are covered.",
+      "clause": "affine-sum-freedom",
+      "conclusion": "The sum of vector outputs over the coefficient tuples is nonzero, exactly the sum over each affine subspace in equation (1.1).",
+      "definitions": "An independent family gives a bijection from K^s to its affine translate via c ↦ a + Σᵢ cᵢ uᵢ.",
+      "dependencies": "The proof of correspondence uses a basis of the direction subspace and invariance of a finite sum under reindexing.",
+      "hypotheses": "Linear independence enforces dimension s. The target invokes this condition for each map and includes all translates by quantifying a.",
+      "nonvacuity": "In the ternary plane a homogeneous quadratic map Q sums to −Q(v) on the line a + Kv. Both witness maps have Q(v) ≠ 0 when v ≠ 0.",
+      "quantifiers": "For each map, the Lean predicate quantifies over every base point a and every linearly independent family of s directions.",
+      "scope_and_credit": "Equation (1.1) of Hou and Zhao gives the source condition. The finite-field sum takes values in the whole vector space K^n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff is zero at q = 2 and s = 1, so this block consists of the single constant row in that case.",
+      "clause": "reed-muller-rows",
+      "conclusion": "Evaluation vectors of these monomials span the evaluations of all reduced polynomials in the source degree range.",
+      "definitions": "The subtype restricts the total degree to s(q − 1) − 1, the order of the Reed–Muller block in equation (4.7).",
+      "dependencies": "The reduced polynomial representation stated in section 4.1 identifies the monomial span with R_q in equation (4.2).",
+      "hypotheses": "The cutoff uses the cardinality of K, and q ≥ 2 and s ≥ 1 make both natural-number subtractions agree with the integer formula.",
+      "nonvacuity": "The all-zero exponent tuple is admissible at every source parameter and evaluates to the constant-one row.",
+      "quantifiers": "One exponent tuple assigns an exponent from 0 through q − 1 to each of the n variables, and all admissible tuples are used.",
+      "scope_and_credit": "Equations (4.2) and (4.7) of Hou and Zhao supply the polynomial space and the order of its generator block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The column for the zero point is included, and every coordinate row is included even when some rows are linearly dependent.",
+      "clause": "parity-check-kernel",
+      "conclusion": "The kernel of this map equals C_s(h) because generator rows and the listed monomials span the same Reed–Muller row space.",
+      "definitions": "The left rows evaluate the selected monomials, the right rows evaluate h(x)_i, and mulVecLin forms their syndrome.",
+      "dependencies": "Replacing a generating family by another family spanning the same row space preserves their common annihilator.",
+      "hypotheses": "The word space consists of all K-valued vectors indexed by K^n. Membership is equivalent to every syndrome coordinate vanishing.",
+      "nonvacuity": "The Reed–Muller block alone has a kernel containing all affine-linear words. Its dimension is at least n + 1 before the n further constraints.",
+      "quantifiers": "Columns range over all x in K^n. The row index ranges over the entire monomial subtype and every coordinate i in Fin n.",
+      "scope_and_credit": "Hou and Zhao define the code by equation (4.7). The target transcribes that matrix over K for both binary and nonbinary fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dual order is (n − s)(q − 1) ≥ 1 even at s = n − 1, so the affine-linear dimension bound holds throughout.",
+      "clause": "minimum-nonzero-weight",
+      "conclusion": "The infimum equals the attained finite minimum Hamming weight because the candidate set is finite and nonempty in the stated range.",
+      "definitions": "hammingNorm counts the nonzero entries of a codeword. Its value is embedded in the extended naturals for the infimum.",
+      "dependencies": "The duality formula following (4.4) yields the dual order and finite-dimensional rank–nullity gives the dimension bound.",
+      "hypotheses": "The conditions w ≠ 0 and parityCheck w = 0 impose precisely the source requirements of being a nonzero codeword.",
+      "nonvacuity": "The dual Reed–Muller space contains the n + 1 independent words 1, x₁, …, xₙ. The n appended rows leave at least one nonzero word.",
+      "quantifiers": "The set of candidate weights ranges over all words w indexed by K^n, with the zero word excluded and syndrome required to vanish.",
+      "scope_and_credit": "Section 4.1 defines weight and its Reed–Muller dual. The Lean infimum recovers the distance used in the question on page 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal equality ranges over all admissible orders. Its negation already follows from q = 3, n = 2 and s = 1.",
+      "clause": "minimum-weight-independence",
+      "conclusion": "The target registers the affirmative equality of distances. The fixed upstream result proves the negation of that proposition.",
+      "definitions": "Each term in the equality uses the code C_s for its respective map and the same definition of minimum nonzero Hamming weight.",
+      "dependencies": "The equality inside the target uses the local definitions of SumFree, parityCheck and minimumWeight. Its statement depends only on Mathlib.",
+      "hypotheses": "Both functions satisfy the affine-sum predicate over the same finite field with the same admissible order and dimension.",
+      "nonvacuity": "The fixed examples have attained distances 5 and 4, so both antecedents hold and the equality fails for that admissible pair.",
+      "quantifiers": "For every common K, n and s, the two maps f and g vary independently over the entire class of admissible sum-free maps.",
+      "scope_and_credit": "Hou and Zhao pose the independence question. This item is its distance component. The dimension and parameter-range questions have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8af79583ae6d1832d6d40be915573ba5a6ba3a7c83be8455083e729e3d7dc00e",
+  "repository": "lean4human/L4H-20261209-095634-BB2A-HouZhaoSumFreeCodeMinimumWeight",
+  "reviewer_operation": "site-review-Uc5nH49mUhVPChVrklK8NUGbUvJ7oPbWl_FDGdZ9DvE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equations (1.1), (4.2), and (4.7), the Hamming-weight and duality definitions on page 12, and the first question on page 14 jointly determine the finite-field and order binders, the affine-sum predicate, the parity kernel, and the equality of minima. The dual code contains the independent affine-linear words, so the encoding of the minimum also agrees in the boundary cases. The frozen manuscript identifies this component of the first question and the Lean proposition has precisely its affirmative direction.",
+  "source_digest": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a",
+  "target_id": "proposition"
+}
