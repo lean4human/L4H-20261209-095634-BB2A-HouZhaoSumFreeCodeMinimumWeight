@@ -24,6 +24,30 @@
           "value": "在二元 APN 情形，编码的最小重量是固定的。本题考察推广到任意有限域和阶数后，能否仍由有限域、空间维数与阶数确定编码的确切最小距离。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint s = 1 includes the ternary witnesses in dimension 2. The upper endpoint s = n − 1 leaves Reed–Muller dual order at least one.",
+        "correspondence": {
+          "conclusion": "The positive proposition equates the distances for every admissible pair. The cited theorem refutes it with an admissible pair over the ternary field.",
+          "correspondence": "Basis parametrization gives the exact affine sums. Monomial evaluation spans the required generator rows, and the remaining rows supply all map coordinates. The two kernels and the minimum weights therefore coincide with the source definitions for each map.",
+          "definitions": "Equation (1.1) gives the affine-sum condition. Equation (4.2) gives the polynomial evaluation space. Equation (4.7) gives the parity-check code, whose distance is its least nonzero Hamming weight.",
+          "hypotheses": "The two maps are defined on the same K^n, with K finite, n ≥ 2, and 1 ≤ s ≤ n − 1. Each map has a nonzero sum on every affine s-plane.",
+          "reviewer": "site-review-Uc5nH49mUhVPChVrklK8NUGbUvJ7oPbWl_FDGdZ9DvE",
+          "scope": "The frozen target covers minimum-weight independence in both field cases of the first question. The dimension component and the two attainable-range questions are distinct.",
+          "source_statement": "The first question immediately after Theorem 4.6 on printed page 14 asks whether the parameters of the code are independent of the sum-free map. This target records the minimum-weight component."
+        },
+        "dependencies": "The target imports Mathlib for linear independence, matrix multiplication, finite sums, Hamming weight and extended natural numbers. The downstream solution cites the fixed upstream theorem separately.",
+        "domains": "A finite field can be represented on a carrier in Type. Fintype and DecidableEq provide finite indexing and equality decisions. All function arguments and values lie in K^n.",
+        "evidence": {
+          "audit_sha256": "32291e08a42653dbcd9490e1d76c879d739a1c8037acfe71587f0b6bb98bfa53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8af79583ae6d1832d6d40be915573ba5a6ba3a7c83be8455083e729e3d7dc00e"
+        },
+        "nonvacuity": "The Reed–Muller block has a dual containing n + 1 independent affine-linear words. Imposing the n coordinate constraints leaves positive dimension, so every distance used by the proposition is attained.",
+        "preparer": "site-publication-0413ee9eb53dfcae03a5e4ae82bf884a0eb09b95",
+        "reviewer": "site-review-Uc5nH49mUhVPChVrklK8NUGbUvJ7oPbWl_FDGdZ9DvE",
+        "source_sha256": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a",
+        "target_digest": "9609cbd88ead333e8cad9decc7b9a47f8f4a0bf5abea7f5fb5e8c23e69128ea4"
+      },
       "source": {
         "authors": [
           "Xiang-dong Hou",
@@ -35,7 +59,7 @@
         "revision": "0413ee9eb53dfcae03a5e4ae82bf884a0eb09b95",
         "sha256": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9609cbd88ead333e8cad9decc7b9a47f8f4a0bf5abea7f5fb5e8c23e69128ea4"
     }
   }
