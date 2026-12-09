@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The same finite field $K$ and the same parameters $n\\ge 2$ and $1\\le s\\le n-1$ are used for both maps. Both maps are defined on the entire $K^n$ and satisfy the sum condition on every affine $s$-plane.",
+      "id": "common-parameters",
+      "lean_fragment": "  ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K],\n    ∀ n s : ℕ, 2 ≤ n → 1 ≤ s → s ≤ n - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map $h\\colon K^n\\to K^n$ is $s$th-order sum-free if $\\sum_{x\\in A}h(x)\\ne 0$ for every $s$-dimensional affine $K$-subspace $A$ of $K^n$.",
+      "id": "affine-sum-freedom",
+      "lean_fragment": "def HouZhaoSumFreeCode.SumFree (K : Type) [Field K] [Fintype K] {n : ℕ}\n    (s : ℕ) (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) : Prop :=\n  ∀ (a : HouZhaoSumFreeCode.V K n) (u : Fin s → HouZhaoSumFreeCode.V K n), LinearIndependent K u →\n    (∑ c : Fin s → K, f (a + ∑ i, c i • u i)) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $R_q(r,n)$ is the space of evaluations of reduced polynomials of total degree at most $r$, with each variable's exponent less than $q$.",
+      "id": "reed-muller-rows",
+      "lean_fragment": "abbrev HouZhaoSumFreeCode.Monomials (K : Type) [Fintype K] (n s : ℕ) :=\n  {e : Fin n → Fin (Fintype.card K) //\n    ∑ i, (e i).val ≤ s * (Fintype.card K - 1) - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For such a map $h$, let $C_s(h)$ be the $K$-linear code with the parity-check matrix in (4.7). Its columns run over all $x\\in K^n$. Its rows are the evaluation vectors of a generating set of the Reed–Muller code $R_q(s(q-1)-1,n)$ and the evaluation vectors of all $n$ coordinate functions of $h$.",
+      "id": "parity-check-kernel",
+      "lean_fragment": "def HouZhaoSumFreeCode.parityMatrix (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) : Matrix (HouZhaoSumFreeCode.Monomials K n s ⊕ Fin n) (HouZhaoSumFreeCode.V K n) K :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i\n\n/-- The code in (4.7) is the kernel of this linear map. -/\ndef HouZhaoSumFreeCode.parityCheck (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) :\n    (HouZhaoSumFreeCode.V K n → K) →ₗ[K] ((HouZhaoSumFreeCode.Monomials K n s ⊕ Fin n) → K) :=\n  (HouZhaoSumFreeCode.parityMatrix K n s f).mulVecLin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d(C)$ be the minimum Hamming weight among the nonzero words of a code $C$, where the Hamming weight is the number of nonzero coordinates.",
+      "id": "minimum-nonzero-weight",
+      "lean_fragment": "noncomputable def HouZhaoSumFreeCode.minimumWeight (K : Type) [Field K] [Fintype K] [DecidableEq K]\n    (n s : ℕ) (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) : ℕ∞ :=\n  sInf {d | ∃ w : HouZhaoSumFreeCode.V K n → K,\n    w ≠ 0 ∧ HouZhaoSumFreeCode.parityCheck K n s f w = 0 ∧ (hammingNorm w : ℕ∞) = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $K,n,s$ and every two $s$th-order sum-free maps $f,g\\colon K^n\\to K^n$, is $d(C_s(f))=d(C_s(g))$?",
+      "id": "minimum-weight-independence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K],\n    ∀ n s : ℕ, 2 ≤ n → 1 ≤ s → s ≤ n - 1 →\n      ∀ f g : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n, HouZhaoSumFreeCode.SumFree K s f → HouZhaoSumFreeCode.SumFree K s g →\n        HouZhaoSumFreeCode.minimumWeight K n s f = HouZhaoSumFreeCode.minimumWeight K n s g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0413ee9eb53dfcae03a5e4ae82bf884a0eb09b95",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the complete minimum-weight independence proposition. Two ternary sum-free maps give original parity kernels with attained weights 5 and 4.",
+      "credit": "Xiang-dong Hou and Shujun Zhao pose the question on page 14 of arXiv:2609.31489v1. The fixed TrureTuring declaration establishes the full disproof. Its Blueprint credits the distance-five case to Carlet, Ding and Yuan, Theorem 7.",
+      "motivation": "The binary APN result fixes the code distance, prompting Hou and Zhao to ask whether that persists for arbitrary order and finite field.",
+      "statement": "Let $K=\\mathbb F_q$ be a finite field, $n\\ge 2$, and $1\\le s\\le n-1$. A map $h\\colon K^n\\to K^n$ is $s$th-order sum-free if $\\sum_{x\\in A}h(x)\\ne 0$ for every $s$-dimensional affine $K$-subspace $A$ of $K^n$.\n\nFor such a map $h$, let $C_s(h)$ be the $K$-linear code with the parity-check matrix in (4.7). Its columns run over all $x\\in K^n$. Its rows are the evaluation vectors of a generating set of the Reed–Muller code $R_q(s(q-1)-1,n)$ and the evaluation vectors of all $n$ coordinate functions of $h$. Here $R_q(r,n)$ is the space of evaluations of reduced polynomials of total degree at most $r$, with each variable's exponent less than $q$.\n\nLet $d(C)$ be the minimum Hamming weight among the nonzero words of a code $C$, where the Hamming weight is the number of nonzero coordinates. For every such $K,n,s$ and every two $s$th-order sum-free maps $f,g\\colon K^n\\to K^n$, is $d(C_s(f))=d(C_s(g))$?",
+      "title": "Minimum-weight independence of Hou–Zhao sum-free codes"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画最小重量独立性的完整命题。两个三元一阶和自由映射的原校验核分别达到最小重量 5 和 4。",
+      "credit": "Xiang-dong Hou 与 Shujun Zhao 在 arXiv:2609.31489v1 第 14 页提出原问。完整否证对应固定的 TrureTuring 声明。上游 Blueprint 将距离为 5 的实例归于 Carlet、Ding 与 Yuan 的定理 7。",
+      "motivation": "二元 APN 情形的码距离由参数决定。Hou 与 Zhao 询问这一性质是否延伸到任意有限域和允许的和自由阶数。",
+      "statement": "设 $K=\\mathbb F_q$ 是有限域，$n\\ge 2$，$1\\le s\\le n-1$。如果对 $K^n$ 的每个 $s$ 维仿射 $K$ 子空间 $A$ 都有 $\\sum_{x\\in A}h(x)\\ne 0$，则称映射 $h\\colon K^n\\to K^n$ 为 $s$ 阶和自由。\n\n对这样的映射 $h$，令 $C_s(h)$ 为式 (4.7) 的校验矩阵所定义的 $K$ 上的线性码。矩阵的列由 $K^n$ 的所有点 $x$ 编号，行由 Reed–Muller 码 $R_q(s(q-1)-1,n)$ 的一组生成元的求值向量以及 $h$ 的全部 $n$ 个坐标函数的求值向量组成。这里 $R_q(r,n)$ 由总次数不超过 $r$ 且各变量指数都小于 $q$ 的约化多项式的求值向量组成。\n\n令 $d(C)$ 为线性码 $C$ 的非零码字的最小汉明重量，汉明重量即非零坐标的个数。对每组上述参数 $K,n,s$ 和任意两个 $s$ 阶和自由映射 $f,g\\colon K^n\\to K^n$，是否总有 $d(C_s(f))=d(C_s(g))$？",
+      "title": "Hou–Zhao 和自由码的最小重量独立性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095634-BB2A-HouZhaoSumFreeCodeMinimumWeight",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint s = 1 includes the ternary witnesses in dimension 2. The upper endpoint s = n − 1 leaves Reed–Muller dual order at least one.",
+    "correspondence": {
+      "conclusion": "The positive proposition equates the distances for every admissible pair. The cited theorem refutes it with an admissible pair over the ternary field.",
+      "correspondence": "Basis parametrization gives the exact affine sums. Monomial evaluation spans the required generator rows, and the remaining rows supply all map coordinates. The two kernels and the minimum weights therefore coincide with the source definitions for each map.",
+      "definitions": "Equation (1.1) gives the affine-sum condition. Equation (4.2) gives the polynomial evaluation space. Equation (4.7) gives the parity-check code, whose distance is its least nonzero Hamming weight.",
+      "hypotheses": "The two maps are defined on the same K^n, with K finite, n ≥ 2, and 1 ≤ s ≤ n − 1. Each map has a nonzero sum on every affine s-plane.",
+      "reviewer": "site-review-Uc5nH49mUhVPChVrklK8NUGbUvJ7oPbWl_FDGdZ9DvE",
+      "scope": "The frozen target covers minimum-weight independence in both field cases of the first question. The dimension component and the two attainable-range questions are distinct.",
+      "source_statement": "The first question immediately after Theorem 4.6 on printed page 14 asks whether the parameters of the code are independent of the sum-free map. This target records the minimum-weight component."
+    },
+    "dependencies": "The target imports Mathlib for linear independence, matrix multiplication, finite sums, Hamming weight and extended natural numbers. The downstream solution cites the fixed upstream theorem separately.",
+    "domains": "A finite field can be represented on a carrier in Type. Fintype and DecidableEq provide finite indexing and equality decisions. All function arguments and values lie in K^n.",
+    "nonvacuity": "The Reed–Muller block has a dual containing n + 1 independent affine-linear words. Imposing the n coordinate constraints leaves positive dimension, so every distance used by the proposition is attained.",
+    "preparer": "site-publication-0413ee9eb53dfcae03a5e4ae82bf884a0eb09b95",
+    "reviewer": "site-review-Uc5nH49mUhVPChVrklK8NUGbUvJ7oPbWl_FDGdZ9DvE",
+    "source_sha256": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a",
+    "target_digest": "9609cbd88ead333e8cad9decc7b9a47f8f4a0bf5abea7f5fb5e8c23e69128ea4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiang-dong Hou",
+      "Shujun Zhao"
+    ],
+    "locator": "Hou–Zhao, arXiv:2609.31489v1, §4.2, printed p. 14, the paragraph beginning “There are some open questions” immediately after Theorem 4.6. Minimum-weight independence in the first question.",
+    "path": "README.md",
+    "prior_credit": "Hou and Zhao pose the question and give the binary and q-ary bounds in Theorems 4.5 and 4.6. The distance-five case for the ternary squaring map is a specialization of Theorem 7 of Carlet, Ding and Yuan (2005). TrureTuring contributors refute the independence assertion using two first-order sum-free maps over the ternary field whose codes have attained minima 5 and 4. The fixed Lean declaration is D5.S3.Arith.SumFreeCodeMinimumWeightRefutation.result.",
+    "revision": "0413ee9eb53dfcae03a5e4ae82bf884a0eb09b95",
+    "sha256": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a"
+  },
+  "source_digest": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a",
+  "sources": {
+    "README.md": {
+      "sha256": "671cd3052a533d026f425caffd8fd4af2a88fc5d28c9d7ad68478cb315c91d9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Sum\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.LinearIndependent.Basic\nimport Mathlib.InformationTheory.Hamming\nimport Mathlib.Data.ENat.Lattice\n\nopen scoped BigOperators\n\n\nabbrev HouZhaoSumFreeCode.V (K : Type) (n : ℕ) := Fin n → K\n\n/-- A basis of directions parametrizes an affine plane without repetitions. -/\ndef HouZhaoSumFreeCode.SumFree (K : Type) [Field K] [Fintype K] {n : ℕ}\n    (s : ℕ) (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) : Prop :=\n  ∀ (a : HouZhaoSumFreeCode.V K n) (u : Fin s → HouZhaoSumFreeCode.V K n), LinearIndependent K u →\n    (∑ c : Fin s → K, f (a + ∑ i, c i • u i)) ≠ 0\n\n/-- The reduced monomials that span the Reed–Muller rows of (4.7). -/\nabbrev HouZhaoSumFreeCode.Monomials (K : Type) [Fintype K] (n s : ℕ) :=\n  {e : Fin n → Fin (Fintype.card K) //\n    ∑ i, (e i).val ≤ s * (Fintype.card K - 1) - 1}\n\n/-- Each point supplies a column, and each coordinate of the map supplies a row. -/\ndef HouZhaoSumFreeCode.parityMatrix (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) : Matrix (HouZhaoSumFreeCode.Monomials K n s ⊕ Fin n) (HouZhaoSumFreeCode.V K n) K :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i\n\n/-- The code in (4.7) is the kernel of this linear map. -/\ndef HouZhaoSumFreeCode.parityCheck (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) :\n    (HouZhaoSumFreeCode.V K n → K) →ₗ[K] ((HouZhaoSumFreeCode.Monomials K n s ⊕ Fin n) → K) :=\n  (HouZhaoSumFreeCode.parityMatrix K n s f).mulVecLin\n\n/-- The infimum of the Hamming weights of the nonzero kernel words. -/\nnoncomputable def HouZhaoSumFreeCode.minimumWeight (K : Type) [Field K] [Fintype K] [DecidableEq K]\n    (n s : ℕ) (f : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n) : ℕ∞ :=\n  sInf {d | ∃ w : HouZhaoSumFreeCode.V K n → K,\n    w ≠ 0 ∧ HouZhaoSumFreeCode.parityCheck K n s f w = 0 ∧ (hammingNorm w : ℕ∞) = d}\n\n\n\n/-- The minimum-weight question immediately after Theorem 4.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K],\n    ∀ n s : ℕ, 2 ≤ n → 1 ≤ s → s ≤ n - 1 →\n      ∀ f g : HouZhaoSumFreeCode.V K n → HouZhaoSumFreeCode.V K n, HouZhaoSumFreeCode.SumFree K s f → HouZhaoSumFreeCode.SumFree K s g →\n        HouZhaoSumFreeCode.minimumWeight K n s f = HouZhaoSumFreeCode.minimumWeight K n s g\n",
+    "state": "preparing",
+    "target_digest": "9609cbd88ead333e8cad9decc7b9a47f8f4a0bf5abea7f5fb5e8c23e69128ea4"
+  },
+  "target_id": "proposition"
+}
